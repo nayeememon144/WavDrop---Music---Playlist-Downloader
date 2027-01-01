@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAVDROP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Native Vector & Particle Startup Intro -->
+  <div class="splash-overlay" id="splashOverlay">
+    <canvas id="splashCanvas"></canvas>
+    <div class="splash-stage">
+      <div class="splash-drop-wrap">
+        <svg class="splash-drop-svg" width="156" height="148" viewBox="0 0 156 148" fill="none">
+          <!-- Outer & inner double water drop (with clean gap at y=88) -->
+          <path class="drop-outline" d="M28 80C32 54 78 12 78 12C78 12 124 54 128 80M128 97C124 120 103 136 78 136C53 136 32 120 28 97"
+            stroke="var(--logo-start)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="drop-outline" d="M36 80C40 58 78 24 78 24C78 24 116 58 120 80M120 97C116 115 99 128 78 128C57 128 40 115 36 97"
+            stroke="var(--logo-start)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Outer dots + horizontal pulse stems -->
+          <circle class="wave-bar b1" cx="11" cy="88.5" r="3.8" fill="var(--logo-start)"/>
+          <line class="wave-bar b1" x1="21" y1="88.5" x2="40" y2="88.5" stroke="var(--logo-start)" stroke-width="5.5" stroke-linecap="round"/>
+          <line class="wave-bar b4" x1="116" y1="88.5" x2="135" y2="88.5" stroke="var(--logo-start)" stroke-width="5.5" stroke-linecap="round"/>
+          <circle class="wave-bar b4" cx="145" cy="88.5" r="3.8" fill="var(--logo-start)"/>
+          <!-- Symmetric inner waveform (short, tall, short) + center download arrow -->
+          <line class="wave-bar b1" x1="48" y1="81" x2="48" y2="96" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+          <line class="wave-bar b2" x1="58" y1="71" x2="58" y2="106" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+          <line class="wave-bar b2" x1="68" y1="78" x2="68" y2="99" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+          <path class="wave-arrow" d="M78 62V112M78 112L69 103M78 112L87 103" stroke="var(--logo-start)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line class="wave-bar b3" x1="88" y1="78" x2="88" y2="99" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+          <line class="wave-bar b3" x1="98" y1="71" x2="98" y2="106" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+          <line class="wave-bar b4" x1="108" y1="81" x2="108" y2="96" stroke="var(--logo-start)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="splash-title">WAVDROP</div>
+      <div class="splash-motto">MUSIC &amp; PLAYLIST DOWNLOADER</div>
+    </div>
+    <button class="splash-skip" id="splashSkipBtn">Skip</button>
+  </div>
+
+  <div class="ambient-glow glow-cyan"></div>
+  <div class="ambient-glow glow-violet"></div>
+
+  <div class="app-frame">
+    <!-- Top Command Bar -->
+    <header class="command-bar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 156 156" fill="none">
+            <path d="M40 82C45 52 78 18 78 18C78 18 111 52 116 82M116 98C111 120 96 136 78 136C60 136 45 120 40 98"
+              stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 90h16M118 90h16M56 74v32M78 62v48m0 0-9-9m9 9 9-9M100 74v32"
+              stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">WAVDROP</span>
+          <span class="brand-tag">MUSIC AND PLAYLIST DOWNLOADER</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="theme-switch" id="themeToggleBtn" role="switch" aria-checked="false" title="Toggle Light / Dark theme">
+          <span class="theme-track">
+            <span class="theme-thumb">
+              <!-- Pixel-matrix Sun (Light) -->
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="6" width="4" height="4" rx="0.6"/>
+                <rect x="7.3" y="1.5" width="1.4" height="2.4" rx="0.4"/>
+                <rect x="7.3" y="12.1" width="1.4" height="2.4" rx="0.4"/>
+                <rect x="1.5" y="7.3" width="2.4" height="1.4" rx="0.4"/>
+                <rect x="12.1" y="7.3" width="2.4" height="1.4" rx="0.4"/>
+                <rect x="3.2" y="3.2" width="1.6" height="1.6" rx="0.4"/>
+                <rect x="11.2" y="3.2" width="1.6" height="1.6" rx="0.4"/>
+                <rect x="3.2" y="11.2" width="1.6" height="1.6" rx="0.4"/>
+                <rect x="11.2" y="11.2" width="1.6" height="1.6" rx="0.4"/>
+              </svg>
+              <!-- Pixel-matrix Moon (Dark) -->
+              <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M9.8 2.2a5.8 5.8 0 1 0 4 9.9 4.8 4.8 0 0 1-4-9.9z"/>
+                <rect x="11.5" y="3" width="1.4" height="1.4" rx="0.3"/>
+                <rect x="13" y="5" width="1.1" height="1.1" rx="0.3"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <div class="view-switch">
+          <button class="switch-btn active" data-view="downloader">Downloader</button>
+          <button class="switch-btn" data-view="converter">Converter</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- View 1: Downloader Workstation -->
+    <div class="workspace view-panel active" id="view-downloader">
+      <!-- Left Control Rail -->
+      <aside class="control-rail">
+        <div class="rail-section">
+          <div class="rail-title">SAVE MODE</div>
+          <div class="mode-stack">
+            <button class="rail-mode active" data-mode="playlist" id="modePlaylistBtn">
+              <div class="rail-mode-head">
+                <span>Playlist Folder</span>
+                <span class="mode-dot"></span>
+              </div>
+              <div class="rail-mode-sub">Creates a subfolder per playlist</div>
+            </button>
+            <button class="rail-mode" data-mode="single" id="modeSingleBtn">
+              <div class="rail-mode-head">
+                <span>Single Track</span>
+                <span class="mode-dot"></span>
+              </div>
+              <div class="rail-mode-sub">Saves directly to output folder</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="rail-section">
+          <div class="rail-title">AUDIO FORMAT</div>
+          <div class="format-grid" id="formatBar">
+            <button class="fmt-card active" data-format="mp3">
+              <span class="fmt-name">MP3</span>
+              <span class="fmt-desc">Universal</span>
+            </button>
+            <button class="fmt-card" data-format="flac">
+              <span class="fmt-name">FLAC</span>
+              <span class="fmt-desc">Lossless</span>
+            </button>
+            <button class="fmt-card" data-format="wav">
+              <span class="fmt-name">WAV</span>
+              <span class="fmt-desc">Studio PCM</span>
+            </button>
+            <button class="fmt-card" data-format="m4a">
+              <span class="fmt-name">M4A</span>
+              <span class="fmt-desc">AAC Audio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rail-section">
+          <div class="rail-head-row">
+            <div class="rail-title">BITRATE</div>
+            <span class="rail-hint" id="qualityHint">MP3 / M4A</span>
+          </div>
+          <div class="bitrate-row" id="qualityBar">
+            <button class="bit-btn active" data-quality="0">320k</button>
+            <button class="bit-btn" data-quality="2">256k</button>
+            <button class="bit-btn" data-quality="5">192k</button>
+            <button class="bit-btn" data-quality="7">128k</button>
+          </div>
+        </div>
+
+        <div class="rail-footer">
+          <div class="rail-title">OUTPUT DIRECTORY</div>
+          <div class="dir-box" id="outputPathDisplay" title="">Loading...</div>
+          <div class="dir-btns">
+            <button class="btn-soft" id="changeFolderBtn">Change</button>
+            <button class="btn-soft" id="openFolderBtn">Open Folder</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Queue Canvas -->
+      <section class="queue-canvas">
+        <div class="omni-bar">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="Paste a YouTube or Spotify track, album, or playlist link..."
+            autocomplete="off"
+          />
+          <button class="icon-chip" id="pasteBtn" title="Paste from clipboard">Paste</button>
+          <button class="btn-gradient" id="fetchUrlBtn">Inspect URL</button>
+        </div>
+
+        <div class="error-banner hidden" id="urlStatusBanner"></div>
+
+        <div class="queue-header hidden" id="queueToolbar">
+          <div class="queue-info">
+            <h2 id="collectionTitle">Tracks</h2>
+            <span class="count-pill" id="trackCountBadge">0 tracks</span>
+          </div>
+          <div class="queue-controls">
+            <button class="btn-soft" id="clearQueueBtn">Clear</button>
+            <button class="btn-gradient" id="downloadAllBtn">Download All</button>
+          </div>
+        </div>
+
+        <div class="track-list" id="trackList">
+          <div class="empty-canvas">
+            <div class="empty-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3>Drop a Link to Start</h3>
+            <p>Paste any YouTube video, YouTube playlist, Spotify track, album, or playlist URL in the bar above. Tags and artwork are embedded automatically.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- View 2: Local Converter -->
+    <div class="workspace-single view-panel" id="view-converter">
+      <div class="converter-top">
+        <div>
+          <h2>Local Audio Converter</h2>
+          <p>Transcode local MP3, WAV, FLAC, M4A, or OGG files and edit metadata tags.</p>
+        </div>
+        <div class="converter-format-wrap">
+          <span class="rail-title">TARGET:</span>
+          <div class="bitrate-row" id="localFormatBar">
+            <button class="bit-btn active" data-lformat="mp3">MP3</button>
+            <button class="bit-btn" data-lformat="flac">FLAC</button>
+            <button class="bit-btn" data-lformat="wav">WAV</button>
+            <button class="bit-btn" data-lformat="m4a">M4A</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="localDropzone">
+        <p>Drag &amp; drop audio files here, or</p>
+        <button class="btn-gradient" id="browseLocalBtn">Browse Files</button>
+      </div>
+
+      <div class="queue-header hidden" id="localToolbar">
+        <div class="queue-info">
+          <h2>Conversion Queue</h2>
+          <span class="count-pill" id="localCountBadge">0 files</span>
+        </div>
+        <div class="queue-controls">
+          <button class="btn-soft" id="clearLocalBtn">Clear</button>
+          <button class="btn-gradient" id="convertAllBtn">Convert All</button>
+        </div>
+      </div>
+
+      <div class="track-list" id="localList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

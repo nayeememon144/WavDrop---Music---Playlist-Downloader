@@ -1,0 +1,64 @@
+{
+  "name": "wavdrop",
+  "version": "1.0.0",
+  "description": "WAVDROP — Standalone desktop music downloader and audio converter for YouTube and Spotify",
+  "author": "WAVDROP",
+  "license": "MIT",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "fetch-ytdlp": "node scripts/fetch-ytdlp.js",
+    "pack": "node scripts/fetch-ytdlp.js && electron-builder --dir",
+    "build:win": "node scripts/fetch-ytdlp.js && electron-builder --win"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.wavdrop.desktop",
+    "productName": "WAVDROP",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "src/renderer/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WAVDROP",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    }
+  }
+}
