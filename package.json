@@ -9,7 +9,9 @@
     "start": "node scripts/launch.js",
     "fetch-ytdlp": "node scripts/fetch-ytdlp.js",
     "pack": "node scripts/fetch-ytdlp.js && electron-builder --dir",
-    "build:win": "node scripts/fetch-ytdlp.js && electron-builder --win"
+    "build:win": "node scripts/fetch-ytdlp.js && electron-builder --win",
+    "build:mac": "node scripts/fetch-ytdlp.js && electron-builder --mac",
+    "build:linux": "node scripts/fetch-ytdlp.js && electron-builder --linux"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0"
@@ -63,6 +65,24 @@
     },
     "portable": {
       "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.music",
+      "icon": "src/renderer/assets/icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Audio",
+      "icon": "src/renderer/assets/icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
     }
   }
 }
