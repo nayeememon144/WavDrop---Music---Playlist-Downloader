@@ -80,6 +80,7 @@
         "AppImage",
         "deb"
       ],
+      "maintainer": "WAVDROP <support@wavdrop.app>",
       "category": "Audio",
       "icon": "src/renderer/assets/icon.png",
       "artifactName": "${productName}-${version}-${arch}.${ext}"
